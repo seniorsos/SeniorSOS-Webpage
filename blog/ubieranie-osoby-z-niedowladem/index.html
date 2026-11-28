@@ -250,17 +250,17 @@
       <div class="nl__card">
         <picture><source type="image/webp" srcset="/assets/v4/koperta-240.webp 240w, /assets/v4/koperta-480.webp 480w" sizes="(min-width: 1000px) 150px, 78px"><img class="nl__art" src="/assets/v4/koperta-240.png" srcset="/assets/v4/koperta-240.png 240w, /assets/v4/koperta-480.png 480w" sizes="(min-width: 1000px) 150px, 78px" width="240" height="213" alt="" loading="lazy" decoding="async"></picture>
         <div class="nl__text">
-          <h2 id="nl-h">Jedna dobra wskazówka co czwartek.</h2>
-          <p class="nl__lead">Praktyczna procedura, którą od razu możesz wykorzystać w&nbsp;domu.</p>
+          <h2 id="nl-h">Bezpłatny poradnik „Pierwszy tydzień”</h2>
+          <p class="nl__lead">Plan na 7&nbsp;dni opieki nad mamą lub tatą w&nbsp;domu: jedno zadanie dziennie i&nbsp;12 kart do druku. Co czwartek dostaniesz też jedną praktyczną wskazówkę.</p>
         </div>
         <div class="nl__act">
-          <form class="nl__form" action="mailto:pomoc@seniorsos.health?subject=NEWSLETTER" method="post" enctype="text/plain" data-nl>
-            <label class="nl__field"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg><span class="vh">Twój adres e-mail</span><input type="email" name="adres" required autocomplete="email" placeholder="Twój adres e-mail"></label>
-            <button class="nl__btn" type="submit">Zapisuję się<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
+          <form class="nl__form" action="https://app.kit.com/forms/10188763/subscriptions" method="post" data-nl>
+            <label class="nl__field"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg><span class="vh">Twój adres e-mail</span><input type="email" name="email_address" required autocomplete="email" placeholder="Twój adres e-mail"></label>
+            <button class="nl__btn" type="submit">Wyślij mi poradnik<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
           </form>
           <p class="nl__status" role="status" aria-live="polite"></p>
           <ul class="nl__perks"><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg>Bez spamu</li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg>Bez reklam</li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg>Rezygnujesz, kiedy chcesz</li></ul>
-          <p class="nl__how">Przycisk otworzy maila z&nbsp;tematem <strong>NEWSLETTER</strong>. Wyślij go, a&nbsp;potwierdzę zapis odpowiedzią. Poczta się nie otwiera? Napisz na <a href="mailto:pomoc@seniorsos.health?subject=NEWSLETTER">pomoc@seniorsos.health</a>.</p>
+          <p class="nl__how">Po zapisie przyjdzie mail z&nbsp;prośbą o&nbsp;potwierdzenie. Jedno kliknięcie i&nbsp;poradnik jest twój. Zapis obsługuje Kit, szczegóły w&nbsp;<a href="/status-i-regulamin/#prywatnosc">zasadach ochrony danych</a>.</p>
         </div>
       </div>
     </div>
@@ -321,13 +321,9 @@
 <script>
 (function(){
   var f=document.querySelector('form[data-nl]'); if(!f) return;
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var a=f.querySelector('input[type=email]').value.trim();
-    var s=f.parentNode.querySelector('.nl__status');
-    if(s) s.textContent='Otwieram program pocztowy. Wyślij przygotowaną wiadomość, a potwierdzę zapis.';
-    location.href='mailto:pomoc@seniorsos.health?subject=NEWSLETTER&body='+encodeURIComponent('Proszę o zapis na newsletter SeniorSOS.health.
-Adres: '+a);
+  f.addEventListener('submit',function(){
+    var s=f.parentNode.querySelector('.nl__status'); if(s) s.textContent='Wysyłam…';
+    var b=f.querySelector('button'); if(b) b.disabled=true;
   });
 })();
 </script>

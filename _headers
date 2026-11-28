@@ -24,3 +24,7 @@
 #  inaczej przez rok część ludzi zobaczy starą wersję.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# ── Poradnik za zapis (od 29.11.2026): nie do wyszukiwarek ──
+/pobierz/*
+  X-Robots-Tag: noindex, nofollow
