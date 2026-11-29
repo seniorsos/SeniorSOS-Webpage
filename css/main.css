@@ -711,3 +711,12 @@ body.has-sosbar .nav .sos{display:none}
   html.druk-sciaga .sciaga table{font-size:11pt}
   html.druk-sciaga .sciaga__druk{display:block;margin-top:.8rem;font-size:9.5pt}
 }
+
+/* Ramka z poradnikiem „Pierwszy tydzień” we wpisach (od 29.11.2026) */
+.leadbox{display:flex;gap:1rem;align-items:center;margin:1.5rem 0 2rem;padding:1rem 1.1rem;background:var(--paper-2);border-left:4px solid var(--accent);border-radius:12px}
+.leadbox picture{flex:0 0 76px;display:block}
+.leadbox img{display:block;width:76px;max-width:none;height:auto;border-radius:4px;box-shadow:0 2px 8px rgba(31,58,48,.18)}
+.leadbox__txt{margin:0;font-size:1rem;line-height:1.5;color:var(--ink)}
+.leadbox__txt strong{display:block;margin-bottom:.2rem}
+.leadbox__go{display:block;width:fit-content;margin-top:.5rem;font-weight:700;color:var(--forest);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+@media print{.leadbox{display:none}}
