@@ -19,3 +19,8 @@
 # CELOWO NIE MA tu reguły /*  /index.html  200
 # Zamieniałaby każdy błędny adres w kopię strony głównej
 # i rozbijała cytowalność w wyszukiwarkach oraz silnikach AI.
+
+
+# Krótkie adresy do postów — prowadzą do zapisu na newsletter z oznaczeniem źródła (UTM)
+/poradnik-li   /?utm_source=linkedin&utm_medium=social&utm_campaign=pierwszy-tydzien#newsletter   302
+/poradnik-fb   /?utm_source=facebook&utm_medium=social&utm_campaign=pierwszy-tydzien#newsletter   302
