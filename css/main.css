@@ -718,5 +718,11 @@ body.has-sosbar .nav .sos{display:none}
 .leadbox img{display:block;width:76px;max-width:none;height:auto;border-radius:4px;box-shadow:0 2px 8px rgba(31,58,48,.18)}
 .leadbox__txt{margin:0;font-size:1rem;line-height:1.5;color:var(--ink)}
 .leadbox__txt strong{display:block;margin-bottom:.2rem}
-.leadbox__go{display:block;width:fit-content;margin-top:.5rem;font-weight:700;color:var(--forest);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.leadbox__go{display:flex;align-items:center;justify-content:center;gap:.5rem;width:fit-content;min-height:48px;margin-top:.75rem;padding:0 1.35rem;border-radius:var(--r-pill);background:var(--cta);color:#fff;font-weight:700;font-size:1.0625rem;text-decoration:none;transition:background .15s}
+.leadbox__go::after{content:"\2192" / "";font-size:1.15em;line-height:1}
+.leadbox__go:hover{background:var(--cta-dark)}
+.leadbox__go:focus-visible{outline:3px solid var(--night);outline-offset:3px}
+/* Przycisk zapisu jak „Wyślij mi poradnik” w newsletterze; druk artykułu jako akcja drugorzędna (2.12.2026) */
+.printbtn--quiet{min-height:44px;padding:0 .2rem;border:0;font-weight:600;text-decoration:underline;text-decoration-color:var(--accent-dark);text-decoration-thickness:2px;text-underline-offset:5px}
+.printbtn--quiet:hover{background:transparent;color:var(--night);text-decoration-color:var(--night)}
 @media print{.leadbox{display:none}}
