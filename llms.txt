@@ -11,6 +11,7 @@
 ## Strony
 
 - [Szybka pomoc](https://seniorsos.health/szybka-pomoc/): upadek, nagłe splątanie, gorączka, pierwsza doba po wypisie ze szpitala — procedury i kryteria wezwania pomocy
+- [Nocna i świąteczna opieka w Krakowie](https://seniorsos.health/nocna-pomoc/krakow/): 9 punktów nocnej i świątecznej opieki zdrowotnej NFZ w Krakowie (jeden przy szpitalu dziecięcym) — adresy, telefony, mapa; pon–pt 18:00–8:00, weekendy i święta całą dobę, bez rejonizacji; kiedy 112, kiedy nocna pomoc, kiedy lekarz rodzinny; dane z wykazu NFZ Małopolska (od 31.10.2025), sprawdzone 3.12.2026
 - [Poradniki](https://seniorsos.health/blog/): procedury opieki domowej krok po kroku
 - [Parkinson u rodzica: pierwsze tygodnie po diagnozie](https://seniorsos.health/blog/parkinson-pierwsze-tygodnie-po-diagnozie/): seria „Parkinson w domu”, część 1 — ból w chorobie Parkinsona (ok. 2/3 chorych, najczęściej nogi; Broen 2012, Ogonowski 2025), mechanizm (dopamina, sztywność), co zrobić od razu: zeszyt obserwacji, codzienny ruch (Cochrane: Ernst 2024), fizjoterapia (Radder 2020), ćwiczenia zmniejszają upadki o ok. 26% (Cochrane: Allen 2022), bezpieczna pomoc przy wstawaniu bez ciągnięcia za rękę, bliskość i słowa wsparcia, obciążenie opiekuna (Sin 2026), kiedy 112 (objawy udaru)
 - [Alzheimer w domu](https://seniorsos.health/blog/alzheimer-w-domu/): przewodnik dla rodziny — czym jest choroba Alzheimera, trzy etapy, pierwsze kroki po diagnozie, sygnały alarmowe (112 / lekarz tego samego dnia / planowa wizyta), mapa serii
