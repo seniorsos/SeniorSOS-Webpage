@@ -41,7 +41,8 @@
 .np-table th{font-size:.95rem;color:var(--ink-soft);font-weight:600}
 .np-table tr:first-child td{background:rgba(176,56,43,.06)}
 .np-map{position:relative;margin:0 0 2.2rem;border-radius:var(--r-lg);overflow:hidden;background:var(--paper-2);border:1px solid var(--line)}
-.np-map.is-live{height:460px}
+.np-live{height:460px}
+.np-map__cover[hidden],.np-live[hidden]{display:none}
 .np-plan{display:block;width:100%;height:auto}
 .np-ring{fill:none;stroke:var(--line-strong);stroke-opacity:.35;stroke-width:1.5;stroke-dasharray:4 7}
 .np-ringlbl{font:600 18px "DM Sans",sans-serif;fill:var(--ink-soft);opacity:.75}
@@ -55,6 +56,32 @@
 .np-map__bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding:.9rem 1.1rem;border-top:1px solid var(--line);background:var(--white)}
 .np-map__bar p{margin:0;font-size:.95rem;color:var(--ink-soft)}
 .np-map__bar .btn{min-height:44px;padding:.55rem 1.1rem}
+.np-dot.is-near circle{fill:var(--sos)}
+.np-dot.is-sel circle{stroke:var(--accent);stroke-width:8}
+.np-dot--kids.is-sel circle{stroke:var(--accent)}
+.np-you{display:none;pointer-events:none}
+.np-you.is-on{display:inline}
+.np-you__halo{fill:var(--accent);fill-opacity:.28}
+.np-you__dot{fill:var(--accent);stroke:var(--night);stroke-width:4}
+.np-you__t{font:700 22px "DM Sans",sans-serif;fill:var(--night);stroke:var(--paper-2);stroke-width:7px;stroke-linejoin:round;paint-order:stroke}
+.np-sel,.np-near{scroll-margin:6rem 0 1rem;padding:1rem 1.1rem;border-top:1px solid var(--line);background:var(--white)}
+.np-sel[hidden],.np-near[hidden]{display:none}
+.article__body .np-sel p,.article__body .np-near p{margin:0}
+.np-sel__name{display:flex;align-items:center;gap:.7rem;font-weight:700;line-height:1.35;margin-bottom:.3rem!important}
+.np-sel__addr{color:var(--ink-soft);margin-bottom:.7rem!important}
+.np-sel .np-card__note{margin-bottom:.7rem!important}
+.article__body a.np-more{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;color:var(--ink-soft);font-weight:600}
+.np-near__t{font-weight:700;margin-bottom:.5rem!important}
+.article__body .np-near__list{list-style:none;margin:0 0 .6rem;padding:0;display:grid;gap:.45rem}
+.article__body .np-near__list li{margin:0}
+.np-near__pick{display:flex;align-items:center;gap:.8rem;width:100%;min-height:52px;padding:.55rem .8rem;border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);font:inherit;color:var(--ink);text-align:left;line-height:1.35;cursor:pointer}
+.np-near__pick:hover,.np-near__pick.is-sel{border-color:var(--night);box-shadow:inset 0 0 0 1px var(--night)}
+.np-near__list li:first-child .np-num{background:var(--sos)}
+.np-near__txt{min-width:0}
+.np-near__km{margin-left:auto;padding-left:.6rem;white-space:nowrap;font-weight:700}
+.np-near__note{font-size:.95rem;color:var(--ink-soft)}
+.np-num--kids{background:var(--paper);color:var(--night);box-shadow:inset 0 0 0 2px var(--night)}
+.np-card__km{font-size:.98rem;font-weight:600;color:var(--ink);margin-bottom:.65rem!important}
 .np-hours{padding:.85rem 1rem;border-radius:var(--r-md);background:var(--dawn)}
 .np-area{margin:2rem 0 .7rem;font-family:var(--body);font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft)}
 .article__body .np-list{list-style:none;margin:0;padding:0}
@@ -77,10 +104,10 @@
 .np-pin{background:none;border:0}
 .np-pin span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#193D2E;color:#F7F2EA;font:700 15px/1 "DM Sans",sans-serif;border:2px solid #F7F2EA;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .np-pin--kids span{background:#F7F2EA;color:#193D2E;border-color:#193D2E}
-.np-map.is-live .leaflet-tile-pane{filter:grayscale(.75) sepia(.22) brightness(1.03) contrast(.95)}
+.np-live .leaflet-tile-pane{filter:grayscale(.75) sepia(.22) brightness(1.03) contrast(.95)}
 .np-map .leaflet-popup-content{font:400 15px/1.45 "DM Sans",sans-serif;color:#1F3A30}
 .np-map .leaflet-popup-content a{color:#193D2E;font-weight:700}
-@media (max-width:600px){.np-map.is-live{height:380px}.np-dist{font-size:30px}.np-ringlbl{display:none}.np-dot circle{r:26px}.np-dot text{font-size:29px}}
+@media (max-width:600px){.np-live{height:380px}.np-map__bar .btn{flex:1 1 100%}.np-dist{font-size:30px}.np-ringlbl{display:none}.np-dot circle{r:26px}.np-dot text{font-size:29px}}
 @media print{.np-map,.np-go,.printbar,.alarm__call{display:none!important}.article__body a.np-tel{background:none;padding:0 .8rem 0 0;min-height:0}.np-card{break-inside:avoid;border:1px solid #999}}
 </style>
 </head>
@@ -159,7 +186,7 @@
       <p>Zanim pojedziesz, zadzwoń do punktu. Telefony masz na liście niżej.</p>
 
       <h2 id="mapa">Mapa punktów w Krakowie</h2>
-      <p>Numery na mapie odpowiadają numerom na liście pod mapą. Na telefonie wygodniej jest od razu zejść do listy.</p>
+      <p>Numery na mapie odpowiadają numerom na liście pod mapą. Przycisk „Który punkt jest najbliżej mnie?” pokaże trzy punkty najbliżej miejsca, w którym jesteś, z telefonem i trasą.</p>
       <div class="np-map" id="np-map" role="region" aria-label="Mapa punktów nocnej i świątecznej opieki w Krakowie">
         <div class="np-map__cover"><svg class="np-plan" viewBox="0 0 1000 640" role="img" aria-labelledby="np-plan-t">
 <title id="np-plan-t">Schemat Krakowa: 9 punktów nocnej i świątecznej opieki, okręgi co 2 km od Rynku Głównego</title>
@@ -172,21 +199,22 @@
 <circle cx="332.2" cy="260.5" r="436.6" class="np-ring"/>
 <text x="647.0" y="-54.3" class="np-ringlbl">8 km</text>
 <circle cx="332.2" cy="260.5" r="7" class="np-rynek"/>
+<g class="np-you" id="np-you"><circle r="34" class="np-you__halo"/><circle r="13" class="np-you__dot"/><text y="-24" text-anchor="middle" class="np-you__t">Ty</text></g>
 <text x="392.2" y="306.5" class="np-dist" text-anchor="middle">Stare Miasto</text>
 <text x="725.0" y="200.4" class="np-dist" text-anchor="middle">Nowa Huta</text>
 <text x="405.3" y="452.9" class="np-dist" text-anchor="middle">Podgórze</text>
 <text x="195.5" y="165.7" class="np-dist" text-anchor="middle">Krowodrza</text>
 <text x="420.9" y="34.1" class="np-dist" text-anchor="middle">Prądnik Biały</text>
-<a href="#punkt-1" class="np-dot" aria-label="1. Szpital Narutowicza, ul. Prądnicka 35"><circle cx="335.8" cy="135.5" r="25"/><text x="335.8" y="135.5" text-anchor="middle" dominant-baseline="central">1</text></a>
-<a href="#punkt-2" class="np-dot" aria-label="2. Szpital Jana Pawła II, ul. Prądnicka 80"><circle cx="330.6" cy="88.7" r="25"/><text x="330.6" y="88.7" text-anchor="middle" dominant-baseline="central">2</text></a>
-<a href="#punkt-3" class="np-dot" aria-label="3. Szpital Wojskowy, ul. Wrocławska 1-3"><circle cx="315.7" cy="177.1" r="25"/><text x="315.7" y="177.1" text-anchor="middle" dominant-baseline="central">3</text></a>
-<a href="#punkt-4" class="np-dot" aria-label="4. Szpital Dietla, al. Marsz. Ferdynanda Focha 33"><circle cx="242.3" cy="286.9" r="25"/><text x="242.3" y="286.9" text-anchor="middle" dominant-baseline="central">4</text></a>
-<a href="#punkt-5" class="np-dot np-dot--kids" aria-label="5. Szpital Dziecięcy św. Ludwika, ul. Strzelecka 2a"><circle cx="381.6" cy="250.2" r="25"/><text x="381.6" y="250.2" text-anchor="middle" dominant-baseline="central">5</text></a>
-<a href="#punkt-6" class="np-dot" aria-label="6. Szpital Rydygiera, os. Złotej Jesieni 1"><circle cx="649.5" cy="70.0" r="25"/><text x="649.5" y="70.0" text-anchor="middle" dominant-baseline="central">6</text></a>
-<a href="#punkt-7" class="np-dot" aria-label="7. Szpital Żeromskiego, os. Na Skarpie 66"><circle cx="757.7" cy="235.5" r="25"/><text x="757.7" y="235.5" text-anchor="middle" dominant-baseline="central">7</text></a>
-<a href="#punkt-8" class="np-dot" aria-label="8. NZOZ Kraków-Południe, ul. Kutrzeby 4"><circle cx="346.8" cy="387.5" r="25"/><text x="346.8" y="387.5" text-anchor="middle" dominant-baseline="central">8</text></a>
-<a href="#punkt-9" class="np-dot" aria-label="9. Szpital św. Rafała, ul. Bochenka 12"><circle cx="480.7" cy="570.0" r="25"/><text x="480.7" y="570.0" text-anchor="middle" dominant-baseline="central">9</text></a>
-</svg><div class="np-map__bar"><button type="button" class="btn btn--primary" id="np-map-btn">Pokaż mapę z ulicami</button><p>Kliknij numer, żeby przejść do adresu i telefonu. Mapa z ulicami ładuje się z serwerów OpenStreetMap dopiero po kliknięciu przycisku.</p></div></div>
+<a href="#punkt-1" class="np-dot" data-n="1" aria-label="1. Szpital Narutowicza, ul. Prądnicka 35"><circle cx="335.8" cy="135.5" r="25"/><text x="335.8" y="135.5" text-anchor="middle" dominant-baseline="central">1</text></a>
+<a href="#punkt-2" class="np-dot" data-n="2" aria-label="2. Szpital Jana Pawła II, ul. Prądnicka 80"><circle cx="330.6" cy="88.7" r="25"/><text x="330.6" y="88.7" text-anchor="middle" dominant-baseline="central">2</text></a>
+<a href="#punkt-3" class="np-dot" data-n="3" aria-label="3. Szpital Wojskowy, ul. Wrocławska 1-3"><circle cx="315.7" cy="177.1" r="25"/><text x="315.7" y="177.1" text-anchor="middle" dominant-baseline="central">3</text></a>
+<a href="#punkt-4" class="np-dot" data-n="4" aria-label="4. Szpital Dietla, al. Marsz. Ferdynanda Focha 33"><circle cx="242.3" cy="286.9" r="25"/><text x="242.3" y="286.9" text-anchor="middle" dominant-baseline="central">4</text></a>
+<a href="#punkt-5" class="np-dot np-dot--kids" data-n="5" aria-label="5. Szpital Dziecięcy św. Ludwika, ul. Strzelecka 2a"><circle cx="381.6" cy="250.2" r="25"/><text x="381.6" y="250.2" text-anchor="middle" dominant-baseline="central">5</text></a>
+<a href="#punkt-6" class="np-dot" data-n="6" aria-label="6. Szpital Rydygiera, os. Złotej Jesieni 1"><circle cx="649.5" cy="70.0" r="25"/><text x="649.5" y="70.0" text-anchor="middle" dominant-baseline="central">6</text></a>
+<a href="#punkt-7" class="np-dot" data-n="7" aria-label="7. Szpital Żeromskiego, os. Na Skarpie 66"><circle cx="757.7" cy="235.5" r="25"/><text x="757.7" y="235.5" text-anchor="middle" dominant-baseline="central">7</text></a>
+<a href="#punkt-8" class="np-dot" data-n="8" aria-label="8. NZOZ Kraków-Południe, ul. Kutrzeby 4"><circle cx="346.8" cy="387.5" r="25"/><text x="346.8" y="387.5" text-anchor="middle" dominant-baseline="central">8</text></a>
+<a href="#punkt-9" class="np-dot" data-n="9" aria-label="9. Szpital św. Rafała, ul. Bochenka 12"><circle cx="480.7" cy="570.0" r="25"/><text x="480.7" y="570.0" text-anchor="middle" dominant-baseline="central">9</text></a>
+</svg></div><div class="np-map__bar"><button type="button" class="btn btn--primary" id="np-near-btn">Który punkt jest najbliżej mnie?</button><button type="button" class="btn btn--ghost" id="np-map-btn">Pokaż mapę z ulicami</button><p>Dotknij numeru, a zobaczysz adres, telefon i trasę. Lokalizację liczy tylko twój telefon i nigdzie jej nie wysyłamy. Mapa z ulicami ładuje się z OpenStreetMap dopiero po kliknięciu.</p></div><div class="np-near" id="np-near" aria-live="polite" hidden></div><div class="np-sel" id="np-sel" aria-live="polite" hidden></div>
       </div>
 
       <h2 id="lista">Adresy i telefony</h2>
@@ -420,30 +448,120 @@
 </script>
 <!-- /drukowanie -->
 <script>
-/* Mapa z ulicami (OpenStreetMap) ładuje się dopiero po kliknięciu — bez tego żaden zewnętrzny serwer nie widzi czytelnika. */
+/* Mapa nocnej pomocy.
+   1. Numer na schemacie: pod mapą pokazuje adres, telefon i trasę.
+   2. „Który punkt jest najbliżej mnie?”: lokalizację podaje przeglądarka dopiero po kliknięciu i za zgodą;
+      odległości liczy telefon czytelnika. Lokalizacja nigdzie nie jest wysyłana ani zapisywana.
+   3. Mapa z ulicami (OpenStreetMap) ładuje się dopiero po kliknięciu — bez tego żaden zewnętrzny serwer nie widzi czytelnika.
+   4. Trasa: Mapy Apple na iPhonie, iPadzie i Macu, Google Maps na pozostałych urządzeniach. */
 (function(){
-  var btn=document.getElementById('np-map-btn'), box=document.getElementById('np-map');
-  if(!btn||!box) return;
-  var P=[{"n": 1, "name": "Szpital Narutowicza", "addr": "ul. Prądnicka 35", "tel": ["12 257 86 06"], "lat": 50.0822873, "lon": 19.9382174, "kids": false}, {"n": 2, "name": "Szpital Jana Pawła II", "addr": "ul. Prądnicka 80, Pawilon M-V, wejście C", "tel": ["12 614 28 88"], "lat": 50.0900062, "lon": 19.936879, "kids": false}, {"n": 3, "name": "Szpital Wojskowy", "addr": "ul. Wrocławska 1-3, budynek nr 1", "tel": ["12 630 83 38"], "lat": 50.0754372, "lon": 19.9330783, "kids": false}, {"n": 4, "name": "Szpital Dietla", "addr": "al. Marsz. Ferdynanda Focha 33", "tel": ["12 687 64 92"], "lat": 50.0573525, "lon": 19.9142939, "kids": false}, {"n": 5, "name": "Szpital Dziecięcy św. Ludwika", "addr": "ul. Strzelecka 2a", "tel": ["12 619 86 61"], "lat": 50.0633957, "lon": 19.9499442, "kids": true}, {"n": 6, "name": "Szpital Rydygiera", "addr": "os. Złotej Jesieni 1", "tel": ["12 646 87 92"], "lat": 50.0930833, "lon": 20.0184785, "kids": false}, {"n": 7, "name": "Szpital Żeromskiego", "addr": "os. Na Skarpie 66", "tel": ["12 622 95 76"], "lat": 50.0658068, "lon": 20.0461736, "kids": false}, {"n": 8, "name": "NZOZ Kraków-Południe", "addr": "ul. Kutrzeby 4", "tel": ["12 265 46 02", "12 656 00 55", "12 656 10 07"], "lat": 50.0407721, "lon": 19.9410423, "kids": false}, {"n": 9, "name": "Szpital św. Rafała", "addr": "ul. Bochenka 12", "tel": ["12 385 58 05"], "lat": 50.0107016, "lon": 19.9752973, "kids": false}];
+  var P=[{"n": 1, "name": "Szpital Narutowicza", "full": "Szpital Miejski Specjalistyczny im. Gabriela Narutowicza", "street": "ul. Prądnicka 35", "addr": "ul. Prądnicka 35", "tel": ["12 257 86 06"], "lat": 50.0822873, "lon": 19.9382174, "kids": false, "dest": "Szpital Narutowicza, ul. Prądnicka 35, Kraków"}, {"n": 2, "name": "Szpital Jana Pawła II", "full": "Krakowski Szpital Specjalistyczny im. Jana Pawła II", "street": "ul. Prądnicka 80", "addr": "ul. Prądnicka 80, Pawilon M-V, wejście C", "tel": ["12 614 28 88"], "lat": 50.0900062, "lon": 19.936879, "kids": false, "dest": "Szpital Jana Pawła II, ul. Prądnicka 80, Kraków"}, {"n": 3, "name": "Szpital Wojskowy", "full": "5 Wojskowy Szpital Kliniczny z Polikliniką SPZOZ", "street": "ul. Wrocławska 1-3", "addr": "ul. Wrocławska 1-3, budynek nr 1", "tel": ["12 630 83 38"], "lat": 50.0754372, "lon": 19.9330783, "kids": false, "dest": "5 Wojskowy Szpital Kliniczny, ul. Wrocławska 1-3, Kraków"}, {"n": 4, "name": "Szpital Dietla", "full": "Specjalistyczny Szpital im. J. Dietla", "street": "al. Marsz. Ferdynanda Focha 33", "addr": "al. Marsz. Ferdynanda Focha 33", "tel": ["12 687 64 92"], "lat": 50.0573525, "lon": 19.9142939, "kids": false, "dest": "al. Focha 33, Kraków"}, {"n": 5, "name": "Szpital Dziecięcy św. Ludwika", "full": "Wojewódzki Specjalistyczny Szpital Dziecięcy im. św. Ludwika", "street": "ul. Strzelecka 2a", "addr": "ul. Strzelecka 2a", "tel": ["12 619 86 61"], "lat": 50.0633957, "lon": 19.9499442, "kids": true, "dest": "ul. Strzelecka 2a, Kraków"}, {"n": 6, "name": "Szpital Rydygiera", "full": "Szpital Specjalistyczny im. Ludwika Rydygiera", "street": "os. Złotej Jesieni 1", "addr": "os. Złotej Jesieni 1", "tel": ["12 646 87 92"], "lat": 50.0930833, "lon": 20.0184785, "kids": false, "dest": "Szpital Rydygiera, os. Złotej Jesieni 1, Kraków"}, {"n": 7, "name": "Szpital Żeromskiego", "full": "Szpital Specjalistyczny im. Stefana Żeromskiego SPZOZ", "street": "os. Na Skarpie 66", "addr": "os. Na Skarpie 66", "tel": ["12 622 95 76"], "lat": 50.0658068, "lon": 20.0461736, "kids": false, "dest": "Szpital Żeromskiego, os. Na Skarpie 66, Kraków"}, {"n": 8, "name": "NZOZ Kraków-Południe", "full": "NZOZ Kraków-Południe", "street": "ul. Kutrzeby 4", "addr": "ul. Kutrzeby 4", "tel": ["12 265 46 02", "12 656 00 55", "12 656 10 07"], "lat": 50.0407721, "lon": 19.9410423, "kids": false, "dest": "ul. Kutrzeby 4, Kraków"}, {"n": 9, "name": "Szpital św. Rafała", "full": "Szpital św. Rafała", "street": "ul. Bochenka 12", "addr": "ul. Bochenka 12", "tel": ["12 385 58 05"], "lat": 50.0107016, "lon": 19.9752973, "kids": false, "dest": "Szpital św. Rafała, ul. Bochenka 12, Kraków"}], G={"ox": 242.3113, "oy": 70.0, "s": 54.580118, "minx": 1425.863443, "maxy": 5570.350863, "KX": 71.6, "KY": 111.2, "W": 1000, "H": 640};
+  var box=document.getElementById('np-map'), btn=document.getElementById('np-map-btn'),
+      nb=document.getElementById('np-near-btn'), sel=document.getElementById('np-sel'),
+      out=document.getElementById('np-near'), cover=box&&box.querySelector('.np-map__cover');
+  if(!box||!cover) return;
+  var APPLE=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent), you=null, map=null, NB_TXT=nb?nb.textContent:'';
+  function byN(n){ for(var i=0;i<P.length;i++){ if(P[i].n==n) return P[i]; } }
+  function route(p){ return APPLE ? 'https://maps.apple.com/?daddr='+encodeURIComponent(p.dest)+'&dirflg=d'
+                                  : 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(p.dest); }
+  function tels(p,cls){ return p.tel.map(function(x){ return '<a class="'+cls+'" href="tel:+48'+x.replace(/\s/g,'')+'">'+x+'</a>'; }).join(''); }
+  function km(d){ return d<1 ? 'ok. '+Math.max(50,Math.round(d*20)*50)+' m' : d>=10 ? 'ok. '+Math.round(d)+' km' : 'ok. '+d.toFixed(1).replace('.',',')+' km'; }
+  function dist(a,b,c,d){ var r=Math.PI/180, x=Math.sin((c-a)*r/2), y=Math.sin((d-b)*r/2);
+    return 12742*Math.asin(Math.sqrt(x*x+Math.cos(a*r)*Math.cos(c*r)*y*y)); }
+
+  /* trasy na liście: Mapy Apple na urządzeniach Apple */
+  if(APPLE){ P.forEach(function(p){ var a=document.querySelector('#punkt-'+p.n+' a.np-go'); if(a) a.href=route(p); }); }
+
+  /* 1. numer na schemacie */
+  var dots=[].slice.call(cover.querySelectorAll('.np-dot'));
+  function show(n){
+    var p=byN(n); if(!p||!sel) return;
+    dots.forEach(function(d){ d.classList.toggle('is-sel', d.getAttribute('data-n')==n); });
+    [].forEach.call(document.querySelectorAll('.np-near__pick'),function(b){ b.classList.toggle('is-sel', b.getAttribute('data-n')==n); });
+    sel.innerHTML='<p class="np-sel__name"><span class="np-num'+(p.kids?' np-num--kids':'')+'" aria-hidden="true">'+p.n+'</span>'+p.full+'</p>'+
+      '<p class="np-sel__addr">'+p.addr+(p.d!=null?' · '+km(p.d)+' od ciebie w linii prostej':'')+'</p>'+
+      (p.kids?'<p class="np-card__note">To punkt przy szpitalu dziecięcym. Jeśli jedziesz z mamą, zadzwoń wcześniej i zapytaj, czy przyjmą dorosłą osobę.</p>':'')+
+      '<p class="np-card__act">'+tels(p,'np-tel')+'<a class="np-go" href="'+route(p)+'" rel="noopener">Prowadź</a><a class="np-more" href="#punkt-'+p.n+'">Na liście</a></p>';
+    sel.hidden=false;
+  }
+  dots.forEach(function(d){ d.addEventListener('click',function(e){ e.preventDefault(); show(d.getAttribute('data-n')); sel.scrollIntoView({block:'nearest',behavior:'smooth'}); }); });
+
+  /* 2. najbliższy punkt */
+  function located(lat,lon){
+    you=[lat,lon];
+    P.forEach(function(p){ p.d=dist(lat,lon,p.lat,p.lon); });
+    var ad=P.filter(function(p){ return !p.kids; }).sort(function(a,b){ return a.d-b.d; }), kid=P.filter(function(p){ return p.kids; })[0];
+    P.forEach(function(p){
+      var c=document.getElementById('punkt-'+p.n); if(!c) return;
+      var k=c.querySelector('.np-card__km');
+      if(!k){ k=document.createElement('p'); k.className='np-card__km'; var a=c.querySelector('.np-card__addr'); a.parentNode.insertBefore(k,a.nextSibling); }
+      k.textContent=km(p.d)+' od ciebie w linii prostej';
+    });
+    dots.forEach(function(d){ d.classList.toggle('is-near', d.getAttribute('data-n')==ad[0].n); });
+    if(ad[0].d>25){
+      out.innerHTML='<p><strong>Jesteś '+km(ad[0].d)+' od najbliższego punktu w Krakowie.</strong> Ta mapa obejmuje tylko Kraków. '+
+        'Punkt w twojej okolicy wskaże Telefoniczna Informacja Pacjenta: <a href="tel:800190590">800 190 590</a>, całą dobę.</p>';
+    } else {
+      out.innerHTML='<p class="np-near__t">Najbliżej ciebie</p><ol class="np-near__list">'+ad.slice(0,3).map(function(p){
+          return '<li><button type="button" class="np-near__pick" data-n="'+p.n+'"><span class="np-num" aria-hidden="true">'+p.n+'</span>'+
+                 '<span class="np-near__txt"><strong>'+p.name+'</strong><br>'+p.street+'</span><span class="np-near__km">'+km(p.d).replace("ok. ","")+'</span></button></li>'; }).join('')+'</ol>'+
+        (kid&&kid.d<ad[0].d?'<p class="np-card__note">Bliżej jest punkt nr 5 przy szpitalu dziecięcym. Zanim pojedziesz tam z mamą, zadzwoń i zapytaj, czy przyjmą dorosłą osobę.</p>':'')+
+        '<p class="np-near__note">Odległość w linii prostej. Dojazd bywa dłuższy, a kolejka w punkcie bywa różna: zanim wyjdziecie, zadzwoń.</p>';
+      [].forEach.call(out.querySelectorAll('.np-near__pick'),function(b){ b.addEventListener('click',function(){ show(b.getAttribute('data-n')); }); });
+      show(ad[0].n);
+    }
+    out.hidden=false;
+    var ym=document.getElementById('np-you'), x=G.ox+(lon*G.KX-G.minx)*G.s, y=G.oy+(G.maxy-lat*G.KY)*G.s;
+    if(ym){ var inside=x>=20&&x<=G.W-20&&y>=40&&y<=G.H-20;
+      ym.classList.toggle('is-on',inside); if(inside) ym.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')'); }
+    if(map) youOnMap();
+  }
+  if(nb){
+    if(!navigator.geolocation){ nb.hidden=true; }
+    nb.addEventListener('click',function(){
+      nb.disabled=true; nb.textContent='Sprawdzam, gdzie jesteś…';
+      navigator.geolocation.getCurrentPosition(function(pos){
+        nb.disabled=false; nb.textContent='Sprawdź jeszcze raz';
+        located(pos.coords.latitude,pos.coords.longitude);
+      },function(err){
+        nb.disabled=false; nb.textContent=NB_TXT;
+        out.innerHTML='<p>'+(err.code===1
+          ?'Przeglądarka nie dała dostępu do lokalizacji. Możesz na to pozwolić w ustawieniach albo wybrać punkt z listy: punkty są ułożone według dzielnic.'
+          :'Nie udało się ustalić, gdzie jesteś. Spróbuj jeszcze raz albo wybierz punkt z listy: punkty są ułożone według dzielnic.')+
+          ' <a href="#lista">Przejdź do listy</a></p>';
+        out.hidden=false;
+      },{enableHighAccuracy:false,timeout:15000,maximumAge:300000});
+    });
+  }
+
+  /* 3. mapa z ulicami */
+  var youMk=null;
+  function youOnMap(){ if(!map||!you) return; if(youMk) youMk.remove();
+    youMk=L.circleMarker(you,{radius:10,color:'#193D2E',weight:3,fillColor:'#EDB05D',fillOpacity:1}).addTo(map).bindTooltip('Ty',{permanent:true,direction:'top',offset:[0,-8]}); }
+  var live=null, loading=false;
   function init(){
-    box.innerHTML=''; box.classList.add('is-live');
-    var map=L.map(box,{scrollWheelZoom:false});
+    live=document.createElement('div'); live.className='np-live'; box.insertBefore(live,cover.nextSibling);
+    map=L.map(live,{scrollWheelZoom:false});
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
     var b=[];
     P.forEach(function(p){
       var ic=L.divIcon({className:'np-pin'+(p.kids?' np-pin--kids':''),html:'<span>'+p.n+'</span>',iconSize:[34,34],iconAnchor:[17,17],popupAnchor:[0,-16]});
-      var t=p.tel.map(function(x){return '<a href="tel:+48'+x.replace(/\s/g,'')+'">'+x+'</a>';}).join('<br>');
       L.marker([p.lat,p.lon],{icon:ic,title:p.n+'. '+p.name,alt:p.n+'. '+p.name,keyboard:true}).addTo(map)
-        .bindPopup('<strong>'+p.n+'. '+p.name+'</strong><br>'+p.addr+'<br>'+t+'<br><a href="#punkt-'+p.n+'">Zobacz na liście</a>');
+        .on('click',function(){ show(p.n); })
+        .bindPopup('<strong>'+p.n+'. '+p.name+'</strong><br>'+p.addr+'<br>'+tels(p,'')+'<br><a href="'+route(p)+'" rel="noopener">Prowadź</a>');
       b.push([p.lat,p.lon]);
     });
-    map.fitBounds(b,{padding:[34,34]});
+    cover.hidden=true; map.fitBounds(b,{padding:[34,34]}); youOnMap();
+    btn.disabled=false; btn.textContent='Wróć do schematu';
   }
-  btn.addEventListener('click',function(){
+  if(btn) btn.addEventListener('click',function(){
+    if(map){ var toLive=!cover.hidden; cover.hidden=toLive; live.hidden=!toLive;
+      btn.textContent=toLive?'Wróć do schematu':'Pokaż mapę z ulicami'; if(toLive) map.invalidateSize(); return; }
+    if(loading) return; loading=true;
     btn.disabled=true; btn.textContent='Ładuję mapę…';
     var l=document.createElement('link'); l.rel='stylesheet'; l.href='/assets/leaflet-1.9.4/leaflet.css'; document.head.appendChild(l);
     var s=document.createElement('script'); s.src='/assets/leaflet-1.9.4/leaflet.js'; s.onload=init;
-    s.onerror=function(){ btn.disabled=false; btn.textContent='Nie udało się. Spróbuj jeszcze raz'; };
+    s.onerror=function(){ loading=false; btn.disabled=false; btn.textContent='Nie udało się. Spróbuj jeszcze raz'; };
     document.head.appendChild(s);
   });
 })();

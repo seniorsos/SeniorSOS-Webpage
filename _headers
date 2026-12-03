@@ -28,3 +28,12 @@
 # ── Poradnik za zapis (od 29.11.2026): nie do wyszukiwarek ──
 /pobierz/*
   X-Robots-Tag: noindex, nofollow
+
+# ── Mapa nocnej pomocy (od 3.12.2026): przycisk „Który punkt ──
+#  jest najbliżej mnie?” potrzebuje lokalizacji z przeglądarki.
+#  Odłączamy ogólny Permissions-Policy i ustawiamy go od nowa,
+#  z geolocation=(self) tylko dla tej strony. Blok MUSI zostać
+#  pod blokiem /*, inaczej oba nagłówki się skleją.
+/nocna-pomoc/*
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self), payment=()
