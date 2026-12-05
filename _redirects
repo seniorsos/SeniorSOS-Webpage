@@ -24,3 +24,8 @@
 # Krótkie adresy do postów — prowadzą do zapisu na newsletter z oznaczeniem źródła (UTM)
 /poradnik-li   /?utm_source=linkedin&utm_medium=social&utm_campaign=pierwszy-tydzien#newsletter   302
 /poradnik-fb   /?utm_source=facebook&utm_medium=social&utm_campaign=pierwszy-tydzien#newsletter   302
+
+# Krótkie adresy do mapy nocnej pomocy (od 5.12.2026) — z oznaczeniem źródła (UTM)
+/mapa-fb   /nocna-pomoc/krakow/?utm_source=facebook&utm_medium=social&utm_campaign=mapa-nocnej-pomocy    302
+/mapa-ig   /nocna-pomoc/krakow/?utm_source=instagram&utm_medium=social&utm_campaign=mapa-nocnej-pomocy   302
+/mapa-li   /nocna-pomoc/krakow/?utm_source=linkedin&utm_medium=social&utm_campaign=mapa-nocnej-pomocy    302
