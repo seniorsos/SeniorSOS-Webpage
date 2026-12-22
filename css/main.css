@@ -767,3 +767,15 @@ body.has-sosbar .nav .sos{display:none}
   .swieta__go{flex:1 1 100%}
 }
 @media print{.swieta{display:none}}
+
+/* ── Odstęp między kółkami udostępniania a dopiskiem (22.12.2026) ── */
+.postend .share__note{margin-top:.9rem}
+
+/* ── Wydruk artykułu i ściągi: logo na górze, adres strony na dole (22.12.2026) ── */
+@media print{
+  main:has(>.article)::before{content:url("/assets/v4/logo-druk.svg");display:block;margin:0 0 1rem;padding:0 0 .7rem;border-bottom:1.5px solid #D4A373}
+  main:has(>.article) .article__body::after{content:"seniorsos.health · Opieka nad mamą i tatą w domu, krok po kroku";display:block;margin-top:1.2rem;padding-top:.6rem;border-top:1.5px solid #D4A373;font-size:10pt;font-weight:600;color:#3F3732}
+  html.druk-sciaga main .article__body::after{display:none!important}
+  main:has(>.article)::before{margin-inline:var(--druk-x,18px)}
+  .article,.article__body{padding-bottom:0!important;margin-bottom:0!important}
+}
