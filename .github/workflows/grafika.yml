@@ -1,0 +1,33 @@
+# Agent-grafik SeniorSOS: nowe zlecenie na galezi wpis/* -> obraz z OpenAI -> z powrotem na te sama galaz.
+# Dziala tylko na push do tego repozytorium. Nigdy nie dotyka galezi main.
+name: Agent-grafik
+on:
+  push:
+    branches: ["wpis/**"]
+    paths: ["narzedzia/agent/zlecenia/*.txt"]
+permissions:
+  contents: write
+concurrency:
+  group: grafika-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  grafika:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m pip install --quiet --user --break-system-packages "pillow>=11,<13" "requests>=2.32,<3"
+      - name: Obraz z OpenAI
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python3 narzedzia/agent/grafika.py
+      - name: Zapis na galezi
+        if: always()
+        run: |
+          git config user.name "Agent-grafik SeniorSOS"
+          git config user.email "pomoc@seniorsos.health"
+          git add narzedzia/agent/surowe narzedzia/agent/gotowe assets/blog
+          if git diff --cached --quiet; then echo "Nic nowego"; exit 0; fi
+          git commit -m "Grafika do wpisu (agent-grafik, do obejrzenia)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
