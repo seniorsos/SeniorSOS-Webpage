@@ -779,3 +779,31 @@ body.has-sosbar .nav .sos{display:none}
   main:has(>.article)::before{margin-inline:var(--druk-x,18px)}
   .article,.article__body{padding-bottom:0!important;margin-bottom:0!important}
 }
+
+/* ── Pierwszy ekran telefonu (audyt UX/UI 20.12.2026, zmiany zatwierdzone 23.12.2026) ──
+   1) Ramka sezonowa jako wąski pasek: na telefonie na każdej stronie, na komputerze poza stroną główną i Szybką pomocą.
+   2) Jedno 112 w pierwszym ekranie telefonu: zostaje 112 w nagłówku, czerwona pigułka schodzi pod kafle i częste sytuacje.
+   3) Trzy kafle Teraz / Do rana / Na spokojnie w pierwszym ekranie telefonu. */
+@media (max-width:720px){
+  .swieta{padding-top:.5rem}
+  .swieta__in{flex-wrap:nowrap;gap:.65rem;min-height:var(--tap);padding:.35rem .4rem .35rem .95rem}
+  .swieta__kick,.swieta__p{display:none}
+  .swieta__txt{flex:1 1 auto}
+  .swieta__h{font-family:var(--body);font-size:.9375rem;line-height:1.25}
+  .swieta__go{flex:none;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;font-size:0;gap:0}
+  .swieta__go span{font-size:1.25rem;line-height:1}
+}
+@media (min-width:721px){
+  body:not(.has-sosbar):not(:has(.stage)) .swieta__kick,
+  body:not(.has-sosbar):not(:has(.stage)) .swieta__p{display:none}
+  body:not(.has-sosbar):not(:has(.stage)) .swieta__in{padding:.45rem .5rem .45rem 1.1rem}
+  body:not(.has-sosbar):not(:has(.stage)) .swieta__star{width:26px;height:26px}
+  body:not(.has-sosbar):not(:has(.stage)) .swieta__h{font-family:var(--body);font-size:1.0625rem}
+  body:not(.has-sosbar):not(:has(.stage)) .swieta__go{min-height:40px;padding:.35rem .95rem}
+}
+.stage__sos{display:none}
+@media (max-width:719px){
+  .stage__kicker,.stage__acts{display:none}
+  .stage__sos{display:block;margin:1.3rem 0 0}
+  .stage__sos .sospill{display:flex;width:100%}
+}
