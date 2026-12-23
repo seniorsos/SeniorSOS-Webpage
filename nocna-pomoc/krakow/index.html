@@ -56,7 +56,12 @@
 .np-map__bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding:.9rem 1.1rem;border-top:1px solid var(--line);background:var(--white)}
 .np-map__bar p{margin:0;font-size:.95rem;color:var(--ink-soft)}
 .np-map__bar .btn{min-height:44px;padding:.55rem 1.1rem}
-.np-dot.is-near circle{fill:var(--sos)}
+.np-dot.is-near circle{fill:#D42A1C}
+.np-dot.is-near circle:not(.np-pulse){stroke:var(--paper);stroke-width:5}
+.np-dot.is-near .np-pulse{stroke:none;opacity:.35;transform-box:fill-box;transform-origin:center;pointer-events:none;animation:np-puls 1.8s ease-out infinite}
+.np-pin.np-pin--near span{position:relative;background:#D42A1C}
+.np-pin--near span::before{content:"";position:absolute;inset:-2px;z-index:-1;border-radius:50%;background:#D42A1C;opacity:.35;animation:np-puls 1.8s ease-out infinite}
+@keyframes np-puls{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.3);opacity:0}}
 .np-dot.is-sel circle{stroke:var(--accent);stroke-width:8}
 .np-dot--kids.is-sel circle{stroke:var(--accent)}
 .np-you{display:none;pointer-events:none}
@@ -76,7 +81,7 @@
 .article__body .np-near__list li{margin:0}
 .np-near__pick{display:flex;align-items:center;gap:.8rem;width:100%;min-height:52px;padding:.55rem .8rem;border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);font:inherit;color:var(--ink);text-align:left;line-height:1.35;cursor:pointer}
 .np-near__pick:hover,.np-near__pick.is-sel{border-color:var(--night);box-shadow:inset 0 0 0 1px var(--night)}
-.np-near__list li:first-child .np-num{background:var(--sos)}
+.np-near__list li:first-child .np-num{background:#D42A1C}
 .np-near__txt{min-width:0}
 .np-near__km{margin-left:auto;padding-left:.6rem;white-space:nowrap;font-weight:700}
 .np-near__note{font-size:.95rem;color:var(--ink-soft)}
@@ -466,7 +471,11 @@
   if(!box||!cover) return;
   var APPLE=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent), you=null, map=null, NB_TXT=nb?nb.textContent:'';
   function byN(n){ for(var i=0;i<P.length;i++){ if(P[i].n==n) return P[i]; } }
-  function route(p){ return APPLE ? 'https://maps.apple.com/?daddr='+encodeURIComponent(p.dest)+'&dirflg=d'
+  /* Apple: od iOS 18.4 / macOS 15.4 obowiązuje /directions (developer.apple.com, „Adopting unified Maps URLs”);
+     cel jako współrzędne, start pominięty = „moja lokalizacja” w Mapach. Starsze systemy: dawny format. */
+  var V=navigator.userAgent.match(/(?:iPhone|iPad|CPU) OS (\d+)_(\d+)/), OLD=V&&(+V[1]<18||(+V[1]===18&&+V[2]<4));
+  function route(p){ var ll=p.lat+','+p.lon;
+    return APPLE ? (OLD ? 'https://maps.apple.com/?daddr='+ll+'&dirflg=d' : 'https://maps.apple.com/directions?destination='+ll+'&mode=driving')
                                   : 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(p.dest); }
   function tels(p,cls){ return p.tel.map(function(x){ return '<a class="'+cls+'" href="tel:+48'+x.replace(/\s/g,'')+'">'+x+'</a>'; }).join(''); }
   function km(d){ return d<1 ? 'ok. '+Math.max(50,Math.round(d*20)*50)+' m' : d>=10 ? 'ok. '+Math.round(d)+' km' : 'ok. '+d.toFixed(1).replace('.',',')+' km'; }
@@ -490,7 +499,19 @@
   }
   dots.forEach(function(d){ d.addEventListener('click',function(e){ e.preventDefault(); show(d.getAttribute('data-n')); sel.scrollIntoView({block:'nearest',behavior:'smooth'}); }); });
 
-  /* 2. najbliższy punkt */
+  /* 2. najbliższy punkt: czerwony i pulsuje, na schemacie i na mapie z ulicami */
+  var near=null, pins={};
+  function markNear(){
+    dots.forEach(function(d){
+      var on=d.getAttribute('data-n')==near, old=d.querySelector('.np-pulse');
+      if(old) old.remove();
+      var c=d.querySelector('circle');
+      d.classList.toggle('is-near',on);
+      if(on&&c){ var k=c.cloneNode(false); k.setAttribute('class','np-pulse'); c.parentNode.insertBefore(k,c); }
+    });
+    Object.keys(pins).forEach(function(n){ var e=pins[n].getElement(), on=n==near;
+      if(e) e.classList.toggle('np-pin--near',on); pins[n].setZIndexOffset(on?1000:0); });
+  }
   function located(lat,lon){
     you=[lat,lon];
     P.forEach(function(p){ p.d=dist(lat,lon,p.lat,p.lon); });
@@ -501,7 +522,7 @@
       if(!k){ k=document.createElement('p'); k.className='np-card__km'; var a=c.querySelector('.np-card__addr'); a.parentNode.insertBefore(k,a.nextSibling); }
       k.textContent=km(p.d)+' od ciebie w linii prostej';
     });
-    dots.forEach(function(d){ d.classList.toggle('is-near', d.getAttribute('data-n')==ad[0].n); });
+    near=ad[0].d>25?null:ad[0].n; markNear();
     if(ad[0].d>25){
       out.innerHTML='<p><strong>Jesteś '+km(ad[0].d)+' od najbliższego punktu w Krakowie.</strong> Ta mapa obejmuje tylko Kraków. '+
         'Punkt w twojej okolicy wskaże Telefoniczna Informacja Pacjenta: <a href="tel:800190590">800 190 590</a>, całą dobę.</p>';
@@ -550,12 +571,12 @@
     var b=[];
     P.forEach(function(p){
       var ic=L.divIcon({className:'np-pin'+(p.kids?' np-pin--kids':''),html:'<span>'+p.n+'</span>',iconSize:[34,34],iconAnchor:[17,17],popupAnchor:[0,-16]});
-      L.marker([p.lat,p.lon],{icon:ic,title:p.n+'. '+p.name,alt:p.n+'. '+p.name,keyboard:true}).addTo(map)
+      pins[p.n]=L.marker([p.lat,p.lon],{icon:ic,title:p.n+'. '+p.name,alt:p.n+'. '+p.name,keyboard:true}).addTo(map)
         .on('click',function(){ show(p.n); })
         .bindPopup('<strong>'+p.n+'. '+p.name+'</strong><br>'+p.addr+'<br>'+tels(p,'')+'<br><a href="'+route(p)+'" rel="noopener">Prowadź</a>');
       b.push([p.lat,p.lon]);
     });
-    cover.hidden=true; map.fitBounds(b,{padding:[34,34]}); youOnMap();
+    cover.hidden=true; map.fitBounds(b,{padding:[34,34]}); youOnMap(); markNear();
     btn.disabled=false; btn.textContent='Wróć do schematu';
   }
   if(btn) btn.addEventListener('click',function(){
