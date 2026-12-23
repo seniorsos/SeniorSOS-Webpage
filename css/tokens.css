@@ -1,8 +1,9 @@
 /* ============================================================
    SeniorSOS.health — TOKENY MARKI
-   System 4.0 „Noc i dzień” · 5.11.2026
-   Zastępuje system 3.0 z 24.07.2026. Wartości zmieniamy
-   tylko po świadomej decyzji o odmrożeniu systemu.
+   System 5.0 „Bordo i zieleń” · 23.12.2026
+   Zastępuje system 4.0 „Noc i dzień” z 5.11.2026.
+   Zasada kolorów: bordo to opowieść i nagłówki, zieleń to odpowiedź
+   i zapis, pomarańcz to przycisk „chcę poradnik”, czerwień tylko 112.
    ============================================================ */
 
 /* --- FONTY LOKALNE ------------------------------------------
@@ -10,6 +11,10 @@
    seniorsos.health. Licencja SIL Open Font License 1.1
    (pliki LICENSE-*.txt w /assets/fonts/).
    „latin” + „latin-ext” = polski, niemiecki, hiszpański, francuski. */
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/newsreader-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/newsreader-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/newsreader-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/newsreader-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Gelasio";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/gelasio-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Gelasio";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/gelasio-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Gelasio";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/gelasio-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -26,57 +31,62 @@
 
 :root{
   color-scheme:light;      /* strona ma jeden, jasny świat; noc to pole, nie tryb */
-  /* --- DZIEŃ: papier i tekst (większość powierzchni) ------------
-     Długie czytanie zawsze ciemnym tekstem na jasnym tle.
-     Dlatego cała strona nie ma trybu ciemnego. */
-  --paper:#F8F4EB;          /* tło główne */
-  --paper-2:#EFE7DA;        /* tło ramek i sekcji */
-  --paper-3:#E6DCCB;        /* wciśnięty element */
-  --white:#FFFDF9;          /* pola formularzy, karty na tle sekcji */
-  --ink:#1F3A30;            /* tekst główny, 12:1 na papierze */
-  --ink-soft:#4F6057;       /* tekst pomocniczy, 5,9:1 */
-  --line:#DED4C4;           /* linie ozdobne */
-  --line-strong:#8A7867;    /* obrys pól i przycisków, 3,8:1 */
+  /* --- PAPIER I TEKST ------------------------------------------- */
+  --paper:#FAF1EA;          /* tło główne */
+  --paper-2:#F3DFD2;        /* róż-beż: ramki, pasek, numery kroków */
+  --paper-3:#EBD6CA;        /* wciśnięty element */
+  --white:#FFFFFF;          /* karty, tabele, pola */
+  --ink:#2E2221;            /* tekst główny */
+  --ink-soft:#66504B;       /* tekst pomocniczy */
+  --line:#DDC3B5;           /* linie ozdobne */
+  --line-strong:#94786F;    /* obrys pól i przycisków */
 
-  /* --- NOC: zieleń leśna ---------------------------------------
-     Jedyne ciemne pole na stronie. Tam, gdzie Ania podejmuje
-     decyzję: pierwszy ekran, Szybka pomoc, ramki „Dzwoń 112”. */
-  --night:#193D2E;          /* tło nocy; krem na niej 7:1 */
-  --night-deep:#103F2D;
-  --on-night:#F7F2EA;
-  --on-night-soft:rgba(247,242,234,.82);   /* 5,4:1 */
-  --night-tile:rgba(247,242,234,.12);      /* kafel „Do rana”, krem na nim 5,3:1 */
-  --night-edge:rgba(247,242,234,.5);       /* obrys kafla „Na spokojnie”, 3:1 */
-  --forest:var(--night);    /* linki i akcenty tekstowe na papierze, 7:1 */
+  /* --- BORDO: nagłówki, linki, pas tytułowy ----------------------
+     Nazwy „night” zostają, bo używają ich wszystkie strony i wpisy. */
+  --night:#6A2C39;
+  --night-deep:#55202C;
+  --on-night:#FBEFE6;
+  --on-night-soft:#F0CDBA;
+  --night-tile:rgba(251,239,230,.12);
+  --night-edge:rgba(251,239,230,.5);
+  --forest:var(--night);
+  --noc:#1B120E;            /* ciepła czerń: Szybka pomoc, moduł nocny, stopka */
 
-  /* --- BURSZTYN: tylko rzeczy klikalne -------------------------- */
-  --accent:#EDB05D;         /* kolor z logo; tekst ink na nim 5,7:1 */
-  --accent-dark:#D9973F;
-  --dawn:#F6E7D2;           /* świt: tło sekcji newslettera */
-  --accent-ink:#7A5B3E;     /* tekst na świcie, 5,1:1 */
+  /* --- SZAŁWIA: szybka odpowiedź i „Znajdź swój temat” ----------- */
+  --sage-bg:#DDE5D9;
+  --sage-ink:#17392B;
+  --sage-line:#B2C0B0;
 
-  /* --- SYGNAŁ: wyłącznie numer 112 ------------------------------ */
-  --sos:#B0382B;            /* na papierze 5,5:1; biały na nim 6,1:1 */
-  --sos-dark:#962E23;
-  --cta:#B56004;            /* pomarańcz przycisków; biały na nim 4,5:1 */
-  --cta-dark:#964F04;
-  --swash:#EC8A13;          /* odręczne podkreślenie, tylko ozdoba */
+  /* --- MORELA: przyciski na bordo i na nocy, kursywa w tytułach -- */
+  --accent:#F2BE9A;
+  --accent-dark:#C98F78;
+  --dawn:#F3DFD2;
+  --accent-ink:#66504B;
 
-  /* --- znak SeniorSOS.health (tylko logo) ---------------------- */
+  /* --- SYGNAŁ: wyłącznie 112 i ramki alarmowe -------------------- */
+  --sos:#A8301F;
+  --sos-dark:#8F2718;
+  --cta:#B56004;            /* pomarańcz: tylko poradnik i newsletter */
+  --cta-dark:#8F4B02;
+
+  /* --- znak SeniorSOS (tylko logo) ------------------------------ */
   --logo-green:#819984;
+  --logo-ebony:#3F3732;
+  --logo-amber:#D1A05E;
 
   /* --- typografia ----------------------------------------------
-     Nagłówki: Gelasio (wolny odpowiednik Georgii, OFL) 400; tytuł strony głównej 700.
-     Tekst: DM Sans, bazowo 18 px; nic funkcjonalnego poniżej 16 px. */
-  --display:"Gelasio",Georgia,"Times New Roman",serif;
+     Nagłówki: Newsreader 400 (OFL), kursywa jako akcent w tytule.
+     Gelasio 700 zostaje tylko w tytule newslettera.
+     Tekst: DM Sans, bazowo 18 px; nic funkcjonalnego poniżej 15 px. */
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
   --body:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --fs-body:1.125rem;
 
-  /* --- kształt: promień zależy od roli -------------------------- */
-  --r-sm:10px;              /* przyciski, pola, miniatury */
-  --r-md:14px;              /* drzwi, ramki */
-  --r-lg:20px;              /* zdjęcia, duże panele */
-  --r-pill:999px;           /* tylko 112 i tagi */
+  /* --- kształt -------------------------------------------------- */
+  --r-sm:14px;
+  --r-md:20px;
+  --r-lg:24px;
+  --r-pill:999px;
 
   /* --- siatka --------------------------------------------------- */
   --wrap:1200px;

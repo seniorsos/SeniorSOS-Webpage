@@ -4,8 +4,8 @@
   "lang": "pl",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#F7F2EA",
-  "theme_color": "#2D5A4A",
+  "background_color": "#FAF1EA",
+  "theme_color": "#FAF1EA",
   "icons": [
     {
       "src": "/assets/v4/znak-192.png",
