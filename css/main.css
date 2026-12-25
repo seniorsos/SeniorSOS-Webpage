@@ -678,7 +678,8 @@ main a:not([class]){text-underline-offset:.22em}
 .phead .article__byline::before{content:"";position:absolute;left:0;top:0;width:54px;height:54px;border-radius:50%;background:url(/assets/v5/pawel-rutkowski-avatar-192.jpg) center/cover}
 @media (max-width:479px){.phead .article__byline,.phead--duo .article__byline{padding-top:.15rem}}
 .phead .article__byline a{color:#fff;font-weight:600;text-underline-offset:.25em;text-decoration-thickness:1px}
-.phead--duo .phead__fig{position:relative;margin:0;order:-1}
+/* układ jednokolumnowy (telefon): najpierw tytuł, pod nim zdjęcie, jak w HTML (decyzja 25.12.2026) */
+.phead--duo .phead__fig{position:relative;margin:0}
 .phead--duo .phead__fig img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:16 / 9;object-fit:cover;object-position:50% 30%}
 .phead--duo .phead__fig figcaption{position:absolute;left:0;bottom:0;max-width:min(88%,31em);margin:0;padding:.55rem 1.2rem .3rem 1rem;border:0;border-radius:0 18px 0 0;background:var(--paper);font-size:.9375rem;line-height:1.35;color:var(--ink-soft)}
 @media (max-width:599px){.phead--duo .phead__fig figcaption{position:static;max-width:none;border-radius:0;padding:.55rem var(--pad);font-size:.875rem;background:var(--paper-2)}}
