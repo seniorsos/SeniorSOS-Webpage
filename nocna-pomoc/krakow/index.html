@@ -112,7 +112,11 @@
 .np-live .leaflet-tile-pane{filter:grayscale(.75) sepia(.22) brightness(1.03) contrast(.95)}
 .np-map .leaflet-popup-content{font:400 15px/1.45 "DM Sans",sans-serif;color:#2E2221}
 .np-map .leaflet-popup-content a{color:#6A2C39;font-weight:700}
-@media (max-width:600px){.np-live{height:380px}.np-map__bar .btn{flex:1 1 100%}.np-dist{font-size:30px}.np-ringlbl{display:none}.np-dot circle{r:26px}.np-dot text{font-size:29px}}
+@media (max-width:600px){.np-live{height:380px}.np-map__bar .btn{flex:1 1 100%}.np-ringlbl{display:none}}
+/* telefon: schemat przybliżony do punktów, żeby każdy numer miał min. 24 px i nie zachodził na sąsiedni;
+   .is-wide = pełny schemat, gdy „Ty” wypada poza przybliżenie */
+@media (max-width:600px){.np-map__cover{overflow:hidden}.np-map:not(.is-wide) .np-plan{width:161.3%;margin-left:-28.2%}.np-map:not(.is-wide) .np-dot circle{r:23.4px}.np-map:not(.is-wide) .np-dist{font-size:22px}.np-map:not(.is-wide) .np-dist--lewa{transform:translateX(38px)}
+.np-map.is-wide .np-dist{font-size:30px}.np-map.is-wide .np-dot circle{r:26px}.np-map.is-wide .np-dot text{font-size:29px}}
 @media print{.np-map,.np-go,.printbar,.alarm__call{display:none!important}.article__body a.np-tel{background:none;padding:0 .8rem 0 0;min-height:0}.np-card{break-inside:avoid;border:1px solid #999}}
 </style>
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="3ZWOoW+Gb/5c/gC+YjMRaA" async></script>
@@ -195,7 +199,7 @@
       <h2 id="mapa">Mapa punktów w Krakowie</h2>
       <p>Numery na mapie odpowiadają numerom na liście pod mapą. Przycisk „Który punkt jest najbliżej mnie?” pokaże trzy punkty najbliżej miejsca, w którym jesteś, z telefonem i trasą.</p>
       <div class="np-map" id="np-map" role="region" aria-label="Mapa punktów nocnej i świątecznej opieki w Krakowie">
-        <div class="np-map__cover"><svg class="np-plan" viewBox="0 0 1000 640" role="img" aria-labelledby="np-plan-t">
+        <div class="np-map__cover"><svg class="np-plan" viewBox="0 0 1000 640" role="group" aria-labelledby="np-plan-t">
 <title id="np-plan-t">Schemat Krakowa: 9 punktów nocnej i świątecznej opieki, okręgi co 2 km od Rynku Głównego</title>
 <circle cx="332.2" cy="260.5" r="109.2" class="np-ring"/>
 <text x="415.4" y="177.3" class="np-ringlbl">2 km</text>
@@ -210,7 +214,7 @@
 <text x="392.2" y="306.5" class="np-dist" text-anchor="middle">Stare Miasto</text>
 <text x="725.0" y="200.4" class="np-dist" text-anchor="middle">Nowa Huta</text>
 <text x="405.3" y="452.9" class="np-dist" text-anchor="middle">Podgórze</text>
-<text x="195.5" y="165.7" class="np-dist" text-anchor="middle">Krowodrza</text>
+<text x="195.5" y="165.7" class="np-dist np-dist--lewa" text-anchor="middle">Krowodrza</text>
 <text x="420.9" y="34.1" class="np-dist" text-anchor="middle">Prądnik Biały</text>
 <a href="#punkt-1" class="np-dot" data-n="1" aria-label="1. Szpital Narutowicza, ul. Prądnicka 35-37"><circle cx="335.8" cy="135.5" r="25"/><text x="335.8" y="135.5" text-anchor="middle" dominant-baseline="central">1</text></a>
 <a href="#punkt-2" class="np-dot" data-n="2" aria-label="2. Szpital Jana Pawła II, ul. Prądnicka 80"><circle cx="330.6" cy="88.7" r="25"/><text x="330.6" y="88.7" text-anchor="middle" dominant-baseline="central">2</text></a>
@@ -538,6 +542,7 @@
     out.hidden=false;
     var ym=document.getElementById('np-you'), x=G.ox+(lon*G.KX-G.minx)*G.s, y=G.oy+(G.maxy-lat*G.KY)*G.s;
     if(ym){ var inside=x>=20&&x<=G.W-20&&y>=40&&y<=G.H-20;
+      box.classList.toggle('is-wide',inside&&(x<195||x>775));
       ym.classList.toggle('is-on',inside); if(inside) ym.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')'); }
     if(map) youOnMap();
   }
