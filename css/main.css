@@ -621,11 +621,13 @@ main a:not([class]){text-underline-offset:.22em}
 .nav__links a{font-weight:400;color:var(--ink)}
 .nav__links a:hover{color:var(--night);border-bottom-color:var(--accent-dark)}
 .nav__links a[aria-current]{color:var(--night);border-bottom-color:var(--night)}
-.sos{background:transparent;box-shadow:inset 0 0 0 2px var(--sos);font-weight:600}
-.sos svg{display:none}
+/* 112: pełny czerwony przycisk ze słuchawką, na telefonie i komputerze (25.12.2026) */
+.sos{gap:.45rem;padding:0 1rem 0 .85rem;background:var(--sos);color:#fff;font-weight:700}
+.sos svg{display:block;order:-1;width:18px;height:18px;stroke-width:2.2}
+.sos:hover{background:var(--sos-dark)}
 .nav__toggle{color:var(--ink)}
 .nav__toggle:hover,.nav__toggle[aria-expanded="true"]{background:var(--paper-2)}
-@media (min-width:480px){.sos{padding:0 1.25rem}.sos::before{content:"Zadzwoń"}}
+@media (min-width:480px){.sos{padding:0 1.25rem 0 1.1rem}.sos::before{content:"Zadzwoń"}}
 @media (min-width:960px){
   .brand__mark{width:40px;height:40px}
   .brand__word{font-size:1.55rem}
